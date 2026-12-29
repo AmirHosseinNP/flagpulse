@@ -1,0 +1,12 @@
+version: "2"
+
+linters:
+  default: standard # Includes errcheck, govet, staticcheck, unused, etc.
+  enable:
+    - revive # Fast, configurable style linter
+    - gosec # Scans for security issues
+
+formatters:
+  enable:
+    - gofumpt # Stricter formatting than standard gofmt
+    - goimports # Organizes and fixes imports automatically
