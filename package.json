@@ -1,0 +1,31 @@
+{
+  "name": "flagpulse",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A project for monitoring the status of flags in your application.",
+  "scripts": {
+    "dev:backend": "cd apps/backend && go run ./cmd/api",
+    "dev:dashboard": "pnpm --filter dashboard dev",
+    "dev": "pnpm --parallel --filter dashboard dev & pnpm dev:backend",
+    "build:api": "cd apps/api && go build -o bin/api ./cmd/api",
+    "build": "pnpm -r build && pnpm build:api",
+    "check": "biome check .",
+    "check:unsafe": "biome check --write --unsafe .",
+    "check:write": "biome check --write ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12"
+  },
+  "keywords": [],
+  "author": "AmirHosseinNP",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.31.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.31.0",
+  "type": "module"
+}
