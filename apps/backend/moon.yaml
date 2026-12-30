@@ -1,0 +1,92 @@
+layer: application
+language: go
+
+tasks:
+  dev:
+    description: Run the application locally
+    command: go run ./cmd/api
+    preset: server
+    options:
+      envFile: true
+
+  build:
+    description: Compile the production binary
+    command: go build -o ./bin/app ./cmd/api
+    inputs:
+      - "**/*.go"
+      - "go.mod"
+      - "go.sum"
+    outputs:
+      - "bin/app"
+
+  test:
+    description: Run all tests with race detection
+    command: go test -race -v ./...
+    inputs:
+      - "**/*.go"
+      - "go.mod"
+      - "go.sum"
+
+  test-cover:
+    description: Run tests and open coverage report
+    script: |
+      go test -race -coverprofile=coverage.out ./...
+      go tool cover -html=coverage.out
+    preset: utility
+
+  fmt:
+    description: Format Go code
+    command: golangci-lint fmt
+    preset: utility
+
+  lint:
+    description: Run golangci-lint
+    command: golangci-lint run
+    inputs:
+      - "**/*.go"
+      - "go.mod"
+      - ".golangci.yml"
+
+  tidy:
+    description: Clean up and verify go.mod dependencies
+    script: |
+      go mod tidy 
+      go mod verify
+    preset: utility
+
+  migrate-create:
+    description: "Create a new SQL migration (usage: pnpm moon run backend:migrate-create -- migration_name)"
+    command: go tool goose create "$1" sql
+    preset: utility
+    options:
+      envFile: true
+      shell: true
+
+  migrate-up:
+    description: Apply pending database migrations
+    command: go tool goose up
+    preset: utility
+    options:
+      envFile: true
+
+  migrate-down:
+    description: Roll back the last database migration
+    command: go tool goose down
+    preset: utility
+    options:
+      envFile: true
+
+  migrate-status:
+    description: Check current migration status
+    command: go tool goose status
+    preset: utility
+    options:
+      envFile: true
+
+  check:
+    description: Run format, lint, tidy, and tests before committing
+    deps:
+      - fmt
+      - lint
+      - tidy
+      - test

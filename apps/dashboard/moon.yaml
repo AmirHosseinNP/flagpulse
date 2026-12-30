@@ -1,0 +1,41 @@
+language: typescript
+
+tasks:
+  build:
+    inputs:
+      - "src/**/*"
+      - "public/**/*"
+      - "next.config.*"
+      - "package.json"
+      - "tsconfig.json"
+    outputs:
+      - ".next"
+      - "!.next/cache" # Exclude Next.js's internal cache folder to keep moon's cache fast
+
+  fmt:
+    description: Format dashboard files with Biome
+    command: biome check --write .
+    preset: utility
+
+  lint:
+    description: Check dashboard files with Biome (read-only)
+    command: biome ci .
+    inputs:
+      - "src/**/*"
+      - "package.json"
+      - "/biome.json"
+
+  typecheck:
+    description: Run TypeScript compiler checks
+    command: tsc --noEmit
+    inputs:
+      - "src/**/*"
+      - "tsconfig.json"
+      - "next-env.d.ts"
+
+  check:
+    description: Format, lint, and typecheck the dashboard
+    deps:
+      - fmt
+      - lint
+      - typecheck

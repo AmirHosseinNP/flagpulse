@@ -4,17 +4,26 @@
   "private": true,
   "description": "A project for monitoring the status of flags in your application.",
   "scripts": {
-    "dev:backend": "cd apps/backend && go run ./cmd/api",
-    "dev:dashboard": "pnpm --filter dashboard dev",
-    "dev": "pnpm --parallel --filter dashboard dev & pnpm dev:backend",
-    "build:api": "cd apps/api && go build -o bin/api ./cmd/api",
-    "build": "pnpm -r build && pnpm build:api",
-    "check": "biome check .",
-    "check:unsafe": "biome check --write --unsafe .",
-    "check:write": "biome check --write ."
+    "dev": "moon run :dev",
+    "dev:backend": "moon run backend:dev",
+    "dev:dashboard": "moon run dashboard:dev",
+    "build": "moon run :build",
+    "build:backend": "moon run backend:build",
+    "build:dashboard": "moon run dashboard:build",
+    "check": "moon run :check",
+    "check:backend": "moon run backend:check",
+    "check:dashboard": "moon run dashboard:check",
+    "test": "moon run :test",
+    "lint": "moon run :lint",
+    "fmt": "moon run :fmt",
+    "migrate:up": "moon run backend:migrate-up",
+    "migrate:down": "moon run backend:migrate-down",
+    "migrate:create": "moon run backend:migrate-create --",
+    "ci": "moon ci"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.12"
+    "@biomejs/biome": "2.6.12",
+    "@titontech/moon": "3.0.0-alpha.4"
   },
   "keywords": [],
   "author": "AmirHosseinNP",

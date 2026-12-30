@@ -188,6 +188,9 @@ importers:
       '@biomejs/biome':
         specifier: 2.6.12
         version: 2.6.12
+      '@titontech/moon':
+        specifier: 3.0.0-alpha.4
+        version: 3.0.0-alpha.4
 
   apps/dashboard:
     dependencies:
@@ -707,6 +710,49 @@ packages:
 
   '@tailwindcss/turbopack@4.3.3':
     resolution: {integrity: sha512-FgL4wRgItNdXcDjcgYUSd59gNsWqNVK4GotjZimZMmt7OOIkRNqH2QEUcRXLdBDXvwTsi5rkYxDxzfrFUkmObQ==}
+
+  '@titontech/moon-linux-arm64-gnu@3.0.0-alpha.4':
+    resolution: {integrity: sha512-nqvlEKoZGJ7rSU8wQiBwHa+QbmmbkJQSYwFeN3sCy25Q8hFA7kf9el3EVfFG0eGb1LIyNZWdBql6ueiANdOJtg==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@titontech/moon-linux-arm64-musl@3.0.0-alpha.4':
+    resolution: {integrity: sha512-FXEvt+eFX3MN1gA6pHgIrNtNHniPFhuxdShTIKBXBHzLSp/t5kHuVydq4Da+94JVCPzA24vUs7UDLVsJx4Pl8A==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@titontech/moon-linux-x64-gnu@3.0.0-alpha.4':
+    resolution: {integrity: sha512-keGpKloufiOu+EC95aSYzMOPQllbf2aArT0oynPnIiaaeM9/Zq1uovOf7ZFpR/+jNUm8quE720Svmeop5PGcgw==}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@titontech/moon-linux-x64-musl@3.0.0-alpha.4':
+    resolution: {integrity: sha512-uMZIORJ8mLqkI3UYnAPhL6+AwrC1kqN0Zz2GbfCuN4hHZa+tqrORJDmZ7yfPCiIy9vHv/wvXpw+PgkBvzTvmMQ==}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@titontech/moon-macos-arm64@3.0.0-alpha.4':
+    resolution: {integrity: sha512-MT6Vs//RVhrF1CVjgQpfksn+JzW0wk9bcFaNosfUCQ7r2oUa39EVBXKzb4bQLrIQFAZzv2AoR6F2dLV3UBbKnw==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@titontech/moon-macos-x64@3.0.0-alpha.4':
+    resolution: {integrity: sha512-/X6nGoFcRY3E3/KurMl5EXnGR0/ucc+oA7V5S6mz9j1GSu0ls6vGZsjtOsb0SnJxkLc68cBo9MgkWiMC2AlCxQ==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@titontech/moon-windows-x64-msvc@3.0.0-alpha.4':
+    resolution: {integrity: sha512-jbYI3c5WCovOByYdqCZKCtL4XL5kv6mOzqfLnXbzuIuVFZsvRRWWUm946+ZTS8ZlhYUqNKf+ulZoWLVPR4ECEg==}
+    cpu: [x64]
+    os: [win32]
+
+  '@titontech/moon@3.0.0-alpha.4':
+    resolution: {integrity: sha512-bQgjYrGHLotbquF9JaLpdm3Pma35fKAR60+DCcASq1IN09s0CGy36BVdLcz/tPsJsAaOSqsBWyRLf+PXiIsWWw==}
+    hasBin: true
 
   '@types/node@20.19.43':
     resolution: {integrity: sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA==}
@@ -1251,6 +1297,39 @@ snapshots:
       '@tailwindcss/node': 4.3.3
       '@tailwindcss/oxide': 4.3.3
       tailwindcss: 4.3.3
+
+  '@titontech/moon-linux-arm64-gnu@3.0.0-alpha.4':
+    optional: true
+
+  '@titontech/moon-linux-arm64-musl@3.0.0-alpha.4':
+    optional: true
+
+  '@titontech/moon-linux-x64-gnu@3.0.0-alpha.4':
+    optional: true
+
+  '@titontech/moon-linux-x64-musl@3.0.0-alpha.4':
+    optional: true
+
+  '@titontech/moon-macos-arm64@3.0.0-alpha.4':
+    optional: true
+
+  '@titontech/moon-macos-x64@3.0.0-alpha.4':
+    optional: true
+
+  '@titontech/moon-windows-x64-msvc@3.0.0-alpha.4':
+    optional: true
+
+  '@titontech/moon@3.0.0-alpha.4':
+    dependencies:
+      detect-libc: 2.1.2
+    optionalDependencies:
+      '@titontech/moon-linux-arm64-gnu': 3.0.0-alpha.4
+      '@titontech/moon-linux-arm64-musl': 3.0.0-alpha.4
+      '@titontech/moon-linux-x64-gnu': 3.0.0-alpha.4
+      '@titontech/moon-linux-x64-musl': 3.0.0-alpha.4
+      '@titontech/moon-macos-arm64': 3.0.0-alpha.4
+      '@titontech/moon-macos-x64': 3.0.0-alpha.4
+      '@titontech/moon-windows-x64-msvc': 3.0.0-alpha.4
 
   '@types/node@20.19.43':
     dependencies:

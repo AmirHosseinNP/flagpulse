@@ -1,0 +1,10 @@
+$schema: ./cache/schemas/workspace.json
+
+projects:
+  dashboard: "apps/dashboard"
+  backend: "apps/backend"
+
+vcs:
+  client: "git"
+  defaultBranch: "main"
+  provider: "github"
