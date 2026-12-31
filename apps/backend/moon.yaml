@@ -56,7 +56,7 @@ tasks:
 
   migrate-create:
     description: "Create a new SQL migration (usage: pnpm moon run backend:migrate-create -- migration_name)"
-    command: go tool goose create "$1" sql
+    command: sh -c 'go tool goose -dir migrations -s create "$1" sql' _
     preset: utility
     options:
       envFile: true
