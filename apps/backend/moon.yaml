@@ -90,3 +90,10 @@ tasks:
       - lint
       - tidy
       - test
+
+  generate:
+    description: Generate code from SQL queries
+    command: go tool sqlc generate
+    preset: utility
+    options:
+      envFile: true

@@ -19,7 +19,8 @@
     "migrate:up": "moon run backend:migrate-up",
     "migrate:down": "moon run backend:migrate-down",
     "migrate:create": "moon run backend:migrate-create --",
-    "ci": "moon ci"
+    "ci": "moon ci",
+    "generate": "moon run backend:generate"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
